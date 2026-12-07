@@ -1,0 +1,28 @@
+version: 2
+
+updates:
+  # Update Java / Maven dependencies
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "16:00"
+      timezone: "Europe/London"
+    open-pull-request-limit: 10
+    labels:
+      - "dependencies"
+      - "java"
+
+  # update github actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "16:00"
+      timezone: "Europe/London"
+    open-pull-request-limit: 10
+    labels:
+      - "dependencies"
+      - "github-actions"
