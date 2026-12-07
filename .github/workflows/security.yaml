@@ -1,25 +1,28 @@
-name : Security Scanning
+version: 2
 
-on:
-  push:
-    branches:
-      -main
-  pull_request:
-    branches:
-      - main
-  workflow_dispatch:
+updates:
+  # Update Java / Maven dependencies
+  - package-ecosystem: "maven"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "16:00"
+      timezone: "Europe/London"
+    open-pull-request-limit: 10
+    labels:
+      - "dependencies"
+      - "java"
 
-jobs:
-  dependency-scan:
-    name: Dependency Vulnerability Scan
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: '24'
-      - name: Install dependencies
-        run : npm ci
-      - name: Run npm audit
-        run : npm audit --audit-level=high
+  # update github actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "16:00"
+      timezone: "Europe/London"
+    open-pull-request-limit: 10
+    labels:
+      - "dependencies"
+      - "github-actions"
